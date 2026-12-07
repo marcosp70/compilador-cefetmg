@@ -1,0 +1,219 @@
+[
+  {
+    "name": "teste1",
+    "steps": [
+      {
+        "source": "testes/etapa3/teste1/passo00.lpp",
+        "change": "Versão sem erros léxicos e sintáticos da Etapa 2.",
+        "success": true,
+        "error": null
+      },
+      {
+        "source": "testes/etapa3/teste1/passo01.lpp",
+        "change": "Ajuste funcional: o último write passa a exibir perimetro. A versão anterior já compilava, mas repetia area.",
+        "success": true,
+        "error": null
+      }
+    ],
+    "runs": [
+      {
+        "input": "3\n2\n",
+        "output": "Entre com a altura do retangulo:Entre com a base do retangulo:Area: 6.0Perimetro: 10.0",
+        "input_file": "testes/etapa3/teste1/entrada01.txt"
+      },
+      {
+        "input": "2.5\n4\n",
+        "output": "Entre com a altura do retangulo:Entre com a base do retangulo:Area: 10.0Perimetro: 13.0",
+        "input_file": "testes/etapa3/teste1/entrada02.txt"
+      }
+    ]
+  },
+  {
+    "name": "teste2",
+    "steps": [
+      {
+        "source": "testes/etapa3/teste2/passo00.lpp",
+        "change": "Versão sem erros léxicos e sintáticos da Etapa 2.",
+        "success": false,
+        "error": "variável 'teste2' não declarada"
+      },
+      {
+        "source": "testes/etapa3/teste2/passo01.lpp",
+        "change": "Trocar a atribuição ao nome não declarado teste2 por a, que é uma variável int declarada.",
+        "success": false,
+        "error": "variável 'c' não declarada"
+      },
+      {
+        "source": "testes/etapa3/teste2/passo02.lpp",
+        "change": "Declarar c como float, pois as expressões atribuídas a c incluem divisões e constantes float.",
+        "success": false,
+        "error": "variável 'val' não declarada"
+      },
+      {
+        "source": "testes/etapa3/teste2/passo03.lpp",
+        "change": "Declarar val como float antes dos comandos.",
+        "success": true,
+        "error": null
+      }
+    ],
+    "runs": [
+      {
+        "input": "2\n",
+        "output": "12.7534.0",
+        "input_file": "testes/etapa3/teste2/entrada01.txt"
+      }
+    ]
+  },
+  {
+    "name": "teste3",
+    "steps": [
+      {
+        "source": "testes/etapa3/teste3/passo00.lpp",
+        "change": "Versão sem erros léxicos e sintáticos da Etapa 2.",
+        "success": false,
+        "error": "atribuição incompatível"
+      },
+      {
+        "source": "testes/etapa3/teste3/passo01.lpp",
+        "change": "Mudar b para int: os três participantes da troca passam a ter o mesmo tipo, mantendo a operação de resto sobre a.",
+        "success": true,
+        "error": null
+      }
+    ],
+    "runs": [
+      {
+        "input": "4\n2\n",
+        "output": "24Par",
+        "input_file": "testes/etapa3/teste3/entrada01.txt"
+      },
+      {
+        "input": "1\n3\n",
+        "output": "13Impar",
+        "input_file": "testes/etapa3/teste3/entrada02.txt"
+      }
+    ]
+  },
+  {
+    "name": "teste4",
+    "steps": [
+      {
+        "source": "testes/etapa3/teste4/passo00.lpp",
+        "change": "Versão sem erros léxicos e sintáticos da Etapa 2.",
+        "success": false,
+        "error": "atribuição incompatível"
+      },
+      {
+        "source": "testes/etapa3/teste4/passo01.lpp",
+        "change": "Mudar pontuacaoMinima para int, compatível com 50 e com as comparações de pontuação.",
+        "success": false,
+        "error": "operador '&&' exige"
+      },
+      {
+        "source": "testes/etapa3/teste4/passo02.lpp",
+        "change": "Agrupar cada comparação do while. Pela precedência da gramática, && pertence ao grupo multiplicativo.",
+        "success": true,
+        "error": null
+      }
+    ],
+    "runs": [
+      {
+        "input": "60\n1\n40\n0\n0\n0\n",
+        "output": "Pontuacao do candidato: Disponibilidade do candidato: Candidato aprovado. Pontuacao do candidato: Disponibilidade do candidato: Candidato reprovado. Pontuacao do candidato: Disponibilidade do candidato: ",
+        "input_file": "testes/etapa3/teste4/entrada01.txt"
+      },
+      {
+        "input": "101\n1\n",
+        "output": "Pontuacao do candidato: Disponibilidade do candidato: ",
+        "input_file": "testes/etapa3/teste4/entrada02.txt"
+      }
+    ]
+  },
+  {
+    "name": "teste5",
+    "steps": [
+      {
+        "source": "testes/etapa3/teste5/passo00.lpp",
+        "change": "Versão sem erros léxicos e sintáticos da Etapa 2.",
+        "success": false,
+        "error": "variável 'outro' não declarada"
+      },
+      {
+        "source": "testes/etapa3/teste5/passo01.lpp",
+        "change": "Ler opc em vez do identificador outro, que não foi declarado.",
+        "success": false,
+        "error": "comparação entre tipos incompatíveis"
+      },
+      {
+        "source": "testes/etapa3/teste5/passo02.lpp",
+        "change": "Declarar opc como char para receber S/N e comparar com as constantes char N e n.",
+        "success": true,
+        "error": null
+      }
+    ],
+    "runs": [
+      {
+        "input": "4\n9\n2\nS\n7\n1\n3\nn\n",
+        "output": "A: B: C: Maior valor: 9 Continuar?(S/N) A: B: C: Maior valor: 7 Continuar?(S/N) ",
+        "input_file": "testes/etapa3/teste5/entrada01.txt"
+      },
+      {
+        "input": "1\n2\n8\nN\n",
+        "output": "A: B: C: Maior valor: 8 Continuar?(S/N) ",
+        "input_file": "testes/etapa3/teste5/entrada02.txt"
+      }
+    ]
+  },
+  {
+    "name": "teste6a",
+    "steps": [
+      {
+        "source": "testes/etapa3/teste6a/passo00.lpp",
+        "change": "Versão sem erros léxicos e sintáticos da Etapa 2.",
+        "success": true,
+        "error": null
+      }
+    ],
+    "runs": [
+      {
+        "input": "2\n",
+        "output": "primeiro ramoS",
+        "input_file": "testes/etapa3/teste6a/entrada01.txt"
+      },
+      {
+        "input": "-1\n",
+        "output": "0.0S",
+        "input_file": "testes/etapa3/teste6a/entrada02.txt"
+      }
+    ]
+  },
+  {
+    "name": "teste6b",
+    "steps": [
+      {
+        "source": "testes/etapa3/teste6b/passo00.lpp",
+        "change": "Versão sem erros léxicos e sintáticos da Etapa 2.",
+        "success": false,
+        "error": "variável 'valor' não declarada"
+      },
+      {
+        "source": "testes/etapa3/teste6b/passo01.lpp",
+        "change": "Declarar valor e Valor como int. A linguagem diferencia os dois nomes.",
+        "success": true,
+        "error": null
+      },
+      {
+        "source": "testes/etapa3/teste6b/passo02.lpp",
+        "change": "Ajuste de observação: exibir os valores finais para evidenciar o resultado dos laços aninhados.",
+        "success": true,
+        "error": null
+      }
+    ],
+    "runs": [
+      {
+        "input": "",
+        "output": "22",
+        "input_file": "testes/etapa3/teste6b/entrada01.txt"
+      }
+    ]
+  }
+]

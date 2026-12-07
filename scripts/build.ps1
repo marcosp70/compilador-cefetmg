@@ -30,7 +30,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar o código principal.' }
 & javac -encoding UTF-8 --release 17 -cp $classes -d $testClasses $testSources
 if ($LASTEXITCODE -ne 0) { throw 'Falha ao compilar os testes.' }
 
-$jarPath = Join-Path $dist 'compilador-etapa2.jar'
+$jarPath = Join-Path $dist 'compilador-etapa3.jar'
 & jar --create --file $jarPath --manifest (Join-Path $projectRoot 'packaging\MANIFEST.MF') -C $classes .
 if ($LASTEXITCODE -ne 0) { throw 'Falha ao gerar o JAR.' }
 
