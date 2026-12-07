@@ -75,7 +75,7 @@ Professora: Kecia Aline Marques Ferreira
 \vfill Belo Horizonte\\2026
 \end{center}\end{titlepage}
 \pagenumbering{roman}\hypersetup{pageanchor=true}
-\tableofcontents\clearpage\pagenumbering{arabic}
+{\small\tableofcontents}\clearpage\pagenumbering{arabic}
 '''
 
 BODY=r'''\section{Introdução e escopo}
@@ -310,12 +310,14 @@ def main():
         tex.append(r'\textbf{Código objeto completo} (campos separados por TAB; linha e coluna referem-se ao fonte).')
         tex.append(listing(case['object']))
         for n,run in enumerate(case['runs'],1):
+            tex.append(r'\par\noindent\begin{minipage}{\textwidth}')
             tex.append(r'\subsubsection{Execução '+str(n)+r' na VM}')
             tex.append(r'\textbf{Entrada padrão} (um valor por linha):')
             tex.append(listing(run['input']) if run['input'] else 'Este programa não solicita entrada nesta execução.')
-            tex.append(r'\textbf{Saída real do programa:}')
+            tex.append('\n'+r'\textbf{Saída real do programa:}')
             tex.append(listing(run['result']['stdout']) if run['result']['stdout'] else 'Saída vazia.')
             tex.append('Código de saída do processo: '+str(run['result']['exit'])+'.')
+            tex.append(r'\end{minipage}\par\medskip')
     tex.append(r'''\clearpage
 \section{Verificação da implementação}
 O conjunto automatizado inclui 11 testes léxicos, 60 sintáticos e 62 testes
