@@ -51,7 +51,9 @@ PREAMBLE=r'''\documentclass[12pt,a4paper]{article}
 \begin{document}
 \hypersetup{pageanchor=false}
 \begin{titlepage}\thispagestyle{empty}\begin{center}
-\IfFileExists{logoCefet.png}{\includegraphics[width=0.18\linewidth]{logoCefet.png}}{}
+\IfFileExists{logoCefet.png}{%
+  \includegraphics[width=0.18\textwidth,keepaspectratio]{logoCefet.png}\par
+}{}
 \vspace{1cm}
 \textbf{\Large CENTRO FEDERAL DE EDUCAÇÃO TECNOLÓGICA DE MINAS GERAIS}
 \vspace{0.5cm}
